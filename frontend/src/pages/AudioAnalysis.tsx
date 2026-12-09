@@ -15,17 +15,17 @@ interface VerdictInfo {
 
 const VERDICT_CONFIG: Record<string, VerdictInfo> = {
   genuine: {
-    label: 'Likely genuine speech',
+    label: 'Demo score: likely genuine',
     color: '#10B981',
     icon: 'shield-check',
   },
   synthetic: {
-    label: 'Potentially synthetic speech',
+    label: 'Demo score: potentially synthetic',
     color: '#F59E0B',
     icon: 'alert-triangle',
   },
   uncertain: {
-    label: 'Result is uncertain',
+    label: 'Demo score: uncertain',
     color: '#94A3B8',
     icon: 'info',
   },
@@ -79,7 +79,7 @@ export const AudioAnalysis = () => {
       }
 
       setResult(response.data)
-      setProcessedBy('voxshield-model-v1')
+      setProcessedBy('voxshield-demo-random-v1')
       setStatus('complete')
     } catch {
       setError('An unexpected error occurred while analysing your audio')
@@ -112,7 +112,7 @@ export const AudioAnalysis = () => {
           <p className="text-xs font-semibold uppercase tracking-wider text-primary-blue">Detection tool</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">Audio analysis</h1>
           <p className="mt-1 max-w-2xl text-sm leading-6 text-text-secondary">
-            Upload a recording to review its estimated likelihood of being human or synthetic speech.
+            Upload a recording to try the VOXSHIELD demo. The current scores are simulated and do not analyze the audio.
           </p>
         </div>
       </div>
@@ -244,7 +244,7 @@ function ResultsCard({
         </div>
         <div>
           <div className="flex justify-between text-sm mb-1.5">
-            <span className="text-text-secondary">Model confidence</span>
+            <span className="text-text-secondary">Distance from undecided</span>
             <span className="text-text-primary">{100 - uncertaintyPct}%</span>
           </div>
           <div className="w-full bg-bg-primary rounded-full h-2 overflow-hidden">
@@ -271,10 +271,10 @@ function ResultsCard({
           Important limitations
         </h3>
         <ul className="text-text-secondary text-sm leading-relaxed space-y-2 list-disc pl-5">
-          <li>This is an AI model with limited training data — it can be wrong.</li>
+          <li>Demo mode: the current scores are randomly generated and are not produced by an AI model.</li>
           <li>Short clips (under 10 seconds) may produce unreliable results.</li>
           <li>Background noise, music, or heavy compression can affect accuracy.</li>
-          <li>The result is a probability, not proof. Always use human judgment.</li>
+          <li>The result is not evidence about the uploaded recording. Do not use it to make real-world decisions.</li>
         </ul>
       </div>
 
@@ -301,12 +301,12 @@ function getVerdictConfig(verdict: string) {
 
 function getExplanation(verdict: string): string {
   if (verdict === 'genuine') {
-    return 'The audio shows characteristics consistent with human speech. This does not guarantee authenticity — skilled synthetic voices can still score as genuine.'
+    return 'The demo randomly generated a score in the likely-genuine range. It did not listen to or analyze this recording and cannot establish authenticity.'
   }
   if (verdict === 'synthetic') {
-    return 'The audio shows characteristics commonly found in AI-generated speech. This is a strong indicator but not conclusive proof.'
+    return 'The demo randomly generated a score in the potentially-synthetic range. It did not inspect this recording and this result is not evidence of synthetic speech.'
   }
-  return 'The model could not confidently determine whether the audio is genuine or synthetic. This often happens with very short, noisy, or low-quality recordings.'
+  return 'The demo randomly generated a score near its uncertain range. No audio analysis or machine-learning inference was performed.'
 }
 
 export default AudioAnalysis

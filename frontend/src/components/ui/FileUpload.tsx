@@ -211,18 +211,20 @@ export const DualFileUpload = ({
   referenceLabel = 'Reference Voice',
   testLabel = 'Test Voice',
 }: DualFileUploadProps) => {
-  const [referenceFile, setReferenceFile] = useState<AudioFile | null>(null)
-  const [testFile, setTestFile] = useState<AudioFile | null>(null)
+  const selectedFilesRef = useRef<{
+    referenceFile: AudioFile | null
+    testFile: AudioFile | null
+  }>({ referenceFile: null, testFile: null })
 
   const handleReferenceSelect = useCallback((file: AudioFile | null) => {
-    setReferenceFile(file)
-    onFilesSelect(file, testFile)
-  }, [testFile])
+    selectedFilesRef.current.referenceFile = file
+    onFilesSelect(file, selectedFilesRef.current.testFile)
+  }, [onFilesSelect])
 
   const handleTestSelect = useCallback((file: AudioFile | null) => {
-    setTestFile(file)
-    onFilesSelect(referenceFile, file)
-  }, [referenceFile])
+    selectedFilesRef.current.testFile = file
+    onFilesSelect(selectedFilesRef.current.referenceFile, file)
+  }, [onFilesSelect])
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

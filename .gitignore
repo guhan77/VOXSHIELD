@@ -10,3 +10,5 @@
 *.db-wal
 frontend/node_modules/
 frontend/dist/
+.wrangler/
+/MINI REPORT*

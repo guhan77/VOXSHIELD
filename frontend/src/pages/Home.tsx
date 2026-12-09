@@ -17,7 +17,7 @@ export const Home = () => {
               <span className="mt-1 block text-primary-blue">Trust the signal.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-text-secondary md:text-lg">
-              Analyze recordings for synthetic speech and compare voice samples in one clear, focused workspace.
+              Try a demonstration of synthetic-speech scores and voice comparison in one clear, focused workspace.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -35,7 +35,7 @@ export const Home = () => {
               </Link>
             </div>
             <p className="mt-5 text-xs text-text-muted">
-              Results are probability estimates, not forensic proof.
+              Demo only: scores are simulated, not real audio analysis.
             </p>
           </div>
 
@@ -98,7 +98,7 @@ export const Home = () => {
               <Activity className="h-5 w-5" aria-hidden="true" />
             </div>
             <h3 className="mt-4 font-semibold text-text-primary">Synthetic speech analysis</h3>
-            <p className="mt-1 text-sm leading-6 text-text-secondary">Review an audio sample and see an estimated likelihood with confidence context.</p>
+            <p className="mt-1 text-sm leading-6 text-text-secondary">Upload an audio sample and receive a simulated demonstration score.</p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary-blue">
               Open analysis <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </span>
@@ -108,7 +108,7 @@ export const Home = () => {
               <Fingerprint className="h-5 w-5" aria-hidden="true" />
             </div>
             <h3 className="mt-4 font-semibold text-text-primary">Voice comparison</h3>
-            <p className="mt-1 text-sm leading-6 text-text-secondary">Compare two recordings for similarities in voice characteristics.</p>
+            <p className="mt-1 text-sm leading-6 text-text-secondary">Upload two recordings and receive a simulated comparison score.</p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary-blue">
               Compare samples <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </span>

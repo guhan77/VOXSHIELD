@@ -15,17 +15,17 @@ interface VerdictInfo {
 
 const VERDICT_CONFIG: Record<string, VerdictInfo> = {
   same_speaker: {
-    label: 'Likely the same speaker',
+    label: 'Demo score: possibly the same speaker',
     color: '#10B981',
     icon: 'user-check',
   },
   different_speaker: {
-    label: 'Likely different speakers',
+    label: 'Demo score: possibly different speakers',
     color: '#F59E0B',
     icon: 'user-x',
   },
   uncertain: {
-    label: 'Cannot determine with confidence',
+    label: 'Demo score: uncertain',
     color: '#94A3B8',
     icon: 'user-minus',
   },
@@ -83,7 +83,7 @@ export const VoiceComparison = () => {
       }
 
       setResult(response.data)
-      setProcessedBy('voxshield-voice-model-v1')
+      setProcessedBy('voxshield-demo-random-v1')
       setStatus('complete')
     } catch {
       setError('An unexpected error occurred while comparing the recordings')
@@ -116,7 +116,7 @@ export const VoiceComparison = () => {
           <p className="text-xs font-semibold uppercase tracking-wider text-cyan">Comparison tool</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-text-primary">Voice comparison</h1>
           <p className="mt-1 max-w-2xl text-sm leading-6 text-text-secondary">
-            Compare two recordings for similarities in voice characteristics. This is separate from speech detection.
+            Try the comparison demo with two recordings. Current similarity scores are simulated and do not analyze the audio.
           </p>
         </div>
       </div>
@@ -242,7 +242,7 @@ function ComparisonResultsCard({
       {/* Confidence */}
       <div className="mb-6">
         <div className="flex justify-between text-sm mb-1.5">
-          <span className="text-text-secondary">Model confidence</span>
+          <span className="text-text-secondary">Distance from middle score</span>
           <span className="text-text-primary">{confidencePct}%</span>
         </div>
         <div className="w-full bg-bg-primary rounded-full h-2 overflow-hidden">
@@ -268,10 +268,10 @@ function ComparisonResultsCard({
           Important limitations
         </h3>
         <ul className="text-text-secondary text-sm leading-relaxed space-y-2 list-disc pl-5">
-          <li>Similarity does not prove identity — different people can sound alike.</li>
+          <li>Demo mode: the current score is randomly generated and is not produced by a speaker-recognition model.</li>
           <li>Short clips (under 10 seconds) may produce unreliable comparisons.</li>
           <li>Background noise, recording quality, and speaking style affect results.</li>
-          <li>This is a probability estimate, not forensic evidence.</li>
+          <li>The result is not evidence about the recordings. Do not use it to make real-world decisions.</li>
         </ul>
       </div>
 
@@ -293,12 +293,12 @@ function ComparisonResultsCard({
 
 function getExplanation(verdict: string): string {
   if (verdict === 'same_speaker') {
-    return 'The two recordings share voice characteristics that suggest they may be from the same speaker. This is a strong indicator but not conclusive proof of identity.'
+    return 'The demo randomly generated a score in the possible-same-speaker range. It did not listen to or compare these recordings and cannot establish identity.'
   }
   if (verdict === 'different_speaker') {
-    return 'The two recordings show distinct voice characteristics suggesting they are likely from different speakers. However, the same person can sound different across recordings.'
+    return 'The demo randomly generated a score in the possible-different-speaker range. It did not compare these recordings and this result is not evidence about the speakers.'
   }
-  return 'The model could not confidently determine whether the recordings share the same speaker. This often happens with very short, noisy, or low-quality recordings.'
+  return 'The demo randomly generated a score near its uncertain range. No audio analysis or speaker-recognition inference was performed.'
 }
 
 export default VoiceComparison
