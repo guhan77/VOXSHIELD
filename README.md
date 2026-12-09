@@ -1,4 +1,4 @@
-# VOXSHIELD - Synthetic Speech Detection Application
+# VOXSHIELD - AI-Powered Voice Cloning & Deepfake Impersonation Detection System
 
 A simple, intuitive web application for detecting AI-generated (synthetic) speech and optionally comparing voice similarity between two recordings.
 
