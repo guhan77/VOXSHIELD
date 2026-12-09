@@ -84,7 +84,7 @@ The repository includes a GitHub Actions workflow at `.github/workflows/deploy-c
 5. Add these repository secrets:
    - `CLOUDFLARE_API_TOKEN` — the token from step 2.
    - `CLOUDFLARE_ACCOUNT_ID` — the account ID from step 3.
-6. Push a commit to `main`, or run **Actions → Deploy VOXSHIELD demo → Run workflow**.
+6. Push a commit to `main`, or run **Actions → Deploy VOXSHIELD demo → Run workflow**. If the secrets are missing, the workflow reports that deployment was skipped.
 7. When the workflow succeeds, open the deployed `voxshield-demo` Worker in Cloudflare and use its `workers.dev` URL.
 
 Do not put the API token in source code, a commit, an issue, or a chat message. The report files named `MINI REPORT*` are excluded from Git.
